@@ -1,0 +1,1067 @@
+{
+  "name": "AI Content Creation Agent",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "7f4dfaf9-b785-45cd-b9c4-e5df814b4daf",
+      "name": "When clicking ‘Execute workflow’",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1raGkkTMFDEHjnup3lN3GcKN3cjNoE72HcSqT5Re0NOE",
+          "mode": "list",
+          "cachedResultName": "AI Marketing Dashboard",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1raGkkTMFDEHjnup3lN3GcKN3cjNoE72HcSqT5Re0NOE/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Content_Planner",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1raGkkTMFDEHjnup3lN3GcKN3cjNoE72HcSqT5Re0NOE/edit#gid=0"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "status",
+              "lookupValue": "Ready"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "2e8d0145-c59e-4bc9-925c-340d37780197",
+      "name": "Get Content Planner",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        224,
+        0
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "WHGLBMUE039s69Of",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "\nconst posts = $input.all().map(item => item.json);\n\nconst readyPosts = posts.filter(post =>\n  post.status === 'Ready'\n);\n\nreadyPosts.sort((a, b) =>\n  new Date(a.publish_at) -\n  new Date(b.publish_at)\n);\n\nif (readyPosts.length === 0) {\n  return [];\n}\n\nreturn [\n  {\n    json: readyPosts[0]\n  }\n];\n"
+      },
+      "id": "f77b8c7c-d617-464e-aae8-f5baf404aaa5",
+      "name": "Select Next Post",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        448,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1raGkkTMFDEHjnup3lN3GcKN3cjNoE72HcSqT5Re0NOE",
+          "mode": "list",
+          "cachedResultName": "AI Marketing Dashboard",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1raGkkTMFDEHjnup3lN3GcKN3cjNoE72HcSqT5Re0NOE/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Content_Planner",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1raGkkTMFDEHjnup3lN3GcKN3cjNoE72HcSqT5Re0NOE/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "post_id": "={{ $json.post_id }}",
+            "status": "Processing"
+          },
+          "matchingColumns": [
+            "post_id"
+          ],
+          "schema": [
+            {
+              "id": "post_id",
+              "displayName": "post_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "publish_at",
+              "displayName": "publish_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "topic",
+              "displayName": "topic",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "content_type",
+              "displayName": "content_type",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "objective",
+              "displayName": "objective",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "source_file_id",
+              "displayName": "source_file_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "guide_file_id",
+              "displayName": "guide_file_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "brand_file_id",
+              "displayName": "brand_file_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "cta",
+              "displayName": "cta",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "destination_url",
+              "displayName": "destination_url",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "campaign_id",
+              "displayName": "campaign_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "approval_status",
+              "displayName": "approval_status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "48a97165-b337-4517-b8f7-fd5f40c3b89b",
+      "name": "Mark as Processing",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        672,
+        0
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "WHGLBMUE039s69Of",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "documentURL": "={{ $('Select Next Post').item.json.source_file_id }}"
+      },
+      "id": "5698e3aa-1cf7-406f-96fc-9d2912e49e9c",
+      "name": "Get Source Material",
+      "type": "n8n-nodes-base.googleDocs",
+      "typeVersion": 2,
+      "position": [
+        896,
+        0
+      ],
+      "credentials": {
+        "googleDocsOAuth2Api": {
+          "id": "eRl7aogsleluVmEC",
+          "name": "Google Docs account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "documentURL": "={{ $('Select Next Post').item.json.guide_file_id }}"
+      },
+      "id": "293896b2-df51-4f00-ac52-a5b10c3fafb2",
+      "name": "Get Editorial Guide",
+      "type": "n8n-nodes-base.googleDocs",
+      "typeVersion": 2,
+      "position": [
+        1120,
+        0
+      ],
+      "credentials": {
+        "googleDocsOAuth2Api": {
+          "id": "eRl7aogsleluVmEC",
+          "name": "Google Docs account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "documentURL": "={{ $('Select Next Post').item.json.brand_file_id }}"
+      },
+      "id": "8a63c6ae-cbf4-432d-8650-34c2cee7a28f",
+      "name": "Get Brand Book",
+      "type": "n8n-nodes-base.googleDocs",
+      "typeVersion": 2,
+      "position": [
+        1344,
+        0
+      ],
+      "credentials": {
+        "googleDocsOAuth2Api": {
+          "id": "eRl7aogsleluVmEC",
+          "name": "Google Docs account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "\nconst post = $('Select Next Post').first().json;\n\nconst source = $('Get Source Material').first().json;\n\nconst guide = $('Get Editorial Guide').first().json;\n\nconst brand = $('Get Brand Book').first().json;\n\nfunction extractText(doc) {\n  if (typeof doc.content === 'string') {\n    return doc.content;\n  }\n\n  if (typeof doc.text === 'string') {\n    return doc.text;\n  }\n\n  const texts = [];\n\n  function walk(value) {\n    if (!value || typeof value !== 'object') {\n      return;\n    }\n\n    if (value.textRun?.content) {\n      texts.push(value.textRun.content);\n    }\n\n    for (const child of Object.values(value)) {\n      if (typeof child === 'object') {\n        walk(child);\n      }\n    }\n  }\n\n  walk(doc);\n\n  return texts.join('').trim();\n}\n\nconst sourceText = extractText(source);\nconst guideText = extractText(guide);\nconst brandText = extractText(brand);\n\nif (!sourceText || !guideText || !brandText) {\n  throw new Error(\n    'One or more source documents could not be extracted'\n  );\n}\n\nreturn [{\n  json: {\n    ...post,\n    source_text: sourceText,\n    editorial_guide: guideText,\n    brand_book: brandText\n  }\n}];\n"
+      },
+      "id": "68aae736-efda-4b04-9939-340686579059",
+      "name": "Assemble Content Brief",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1568,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Tu es un expert en création de contenu Facebook pour une marque française spécialisée dans la respiration et le bien-être.\n\nSUJET :\n{{ $json.topic }}\n\nOBJECTIF :\n{{ $json.objective }}\n\nTYPE DE CONTENU :\n{{ $json.content_type }}\n\nDOCUMENT SOURCE :\n{{ $json.source_text }}\n\nGUIDE ÉDITORIAL :\n{{ $json.editorial_guide }}\n\nCHARTE DE MARQUE :\n{{ $json.brand_book }}\n\nAPPEL À L'ACTION :\n{{ $json.cta }}\n\nCrée une publication Facebook en français naturel.\n\nRespecte strictement les documents fournis.\n\nN'invente aucune information, aucun témoignage et aucune promesse médicale.\n\nRédige une accroche, une légende Facebook, un texte court pour le visuel et un brief détaillé pour générer le visuel dans Magnetic.\n\nRespecte les couleurs, le ton et le style de la marque.\n\nNe répète pas l'appel à l'action dans la légende. Il sera ajouté automatiquement.\n\nRetourne uniquement le résultat structuré demandé.",
+        "hasOutputParser": true,
+        "needsFallback": true,
+        "batching": {}
+      },
+      "id": "c95b3187-ca0e-4783-8d03-718d1af37b25",
+      "name": "Generate French Content",
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        1792,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-5-mini"
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "id": "f76ab58a-abc7-476e-9008-6a859c861a3c",
+      "name": "OpenAI Chat Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        1680,
+        192
+      ],
+      "credentials": {
+        "openAiApi": {
+          "id": null,
+          "name": "",
+          "__aiGatewayManaged": true
+        }
+      }
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "claude-sonnet-5",
+          "cachedResultName": "Claude Sonnet 5"
+        },
+        "options": {}
+      },
+      "id": "63ae966b-2152-4043-b935-7b9957497a73",
+      "name": "Anthropic Chat Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatAnthropic",
+      "typeVersion": 1.6,
+      "position": [
+        1840,
+        192
+      ],
+      "credentials": {
+        "anthropicApi": {
+          "id": null,
+          "name": "",
+          "__aiGatewayManaged": true
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsonSchemaExample": "{\n  \"headline\": \"Prenez un moment pour respirer\",\n  \"caption_fr\": \"Découvrez trois exercices simples...\",\n  \"overlay_text\": \"3 exercices de respiration\",\n  \"visual_prompt\": \"A detailed visual generation prompt\",\n  \"alt_text\": \"Description du visuel\",\n  \"format\": \"1080x1350\"\n}"
+      },
+      "id": "0786ba46-1b2c-462d-b982-d3307e9c2517",
+      "name": "Structured Output Parser",
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        1984,
+        208
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "\nconst post = $('Assemble Content Brief').first().json;\n\nconst ai = $input.first().json.output\n  ?? $input.first().json.text\n  ?? $input.first().json;\n\nconst content = typeof ai === 'string'\n  ? JSON.parse(ai)\n  : ai;\n\nif (!content.caption_fr || !content.visual_prompt) {\n  throw new Error('AI output is incomplete');\n}\n\nconst destination = String(post.destination_url ?? '').trim();;\n\nif (!destination.startsWith('https://')) {\n  throw new Error('Invalid destination_url for post ' + post.post_id + ': \"' + destination + '\". Put a full link starting with https:// in the Content_Planner sheet.');\n}\n\nconst [base, fragment] = destination.split('#');\n\nconst separator = base.includes('?') ? '&' : '?';\n\nconst params = [\n  'utm_source=facebook',\n  'utm_medium=organic_social',\n  'utm_campaign=' +\n    encodeURIComponent(post.campaign_id),\n  'utm_content=' +\n    encodeURIComponent(post.post_id)\n].join('&');\n\nconst trackedUrl =\n  base + separator + params +\n  (fragment ? '#' + fragment : '');\n\nconst finalCaption =\n  content.caption_fr +\n  '\\n\\n' +\n  post.cta +\n  '\\n' +\n  trackedUrl;\n\nreturn [{\n  json: {\n    ...post,\n    ...content,\n    tracked_url: trackedUrl,\n    final_caption: finalCaption,\n    status: 'Copy_Generated'\n  }\n}];\n"
+      },
+      "id": "28fd1069-3125-48b0-b979-9210f4b02249",
+      "name": "Prepare Final Caption",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2160,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1raGkkTMFDEHjnup3lN3GcKN3cjNoE72HcSqT5Re0NOE",
+          "mode": "list",
+          "cachedResultName": "AI Marketing Dashboard",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1raGkkTMFDEHjnup3lN3GcKN3cjNoE72HcSqT5Re0NOE/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Content_Planner",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1raGkkTMFDEHjnup3lN3GcKN3cjNoE72HcSqT5Re0NOE/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "post_id": "={{ $('Select Next Post').item.json.post_id }}",
+            "caption_fr": "={{ $json.caption_fr }}",
+            "topic": "={{ $json.topic }}",
+            "publish_at": "={{ $json.publish_at }}",
+            "visual_prompt": "={{ $json.visual_prompt }}",
+            "final_caption": "={{ $json.final_caption }}",
+            "status": "={{ $json.status }}"
+          },
+          "matchingColumns": [
+            "post_id"
+          ],
+          "schema": [
+            {
+              "id": "post_id",
+              "displayName": "post_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "publish_at",
+              "displayName": "publish_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "topic",
+              "displayName": "topic",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "content_type",
+              "displayName": "content_type",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "objective",
+              "displayName": "objective",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "source_file_id",
+              "displayName": "source_file_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "guide_file_id",
+              "displayName": "guide_file_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "brand_file_id",
+              "displayName": "brand_file_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "cta",
+              "displayName": "cta",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "destination_url",
+              "displayName": "destination_url",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "campaign_id",
+              "displayName": "campaign_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "approval_status",
+              "displayName": "approval_status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "caption_fr",
+              "displayName": "caption_fr",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "visual_prompt",
+              "displayName": "visual_prompt",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "asset_file_id",
+              "displayName": "asset_file_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "final_caption",
+              "displayName": "final_caption",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        2384,
+        0
+      ],
+      "id": "0785c657-61d0-4266-a5c5-f8d3731fe2b1",
+      "name": "Save Generated Content",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "WHGLBMUE039s69Of",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "subject": "={{ 'Magnetic Visual Request - ' + $('Prepare Final Caption').first().json.post_id }}",
+        "message": "={{ \n'Create a visual in Magnetic using the following brief:\\n\\n' +\n$('Prepare Final Caption').first().json.visual_prompt +\n'\\n\\nOverlay text:\\n' +\n$('Prepare Final Caption').first().json.overlay_text +\n'\\n\\nExport the image as:\\n' +\n$('Prepare Final Caption').first().json.post_id +\n'_visual.png'\n}}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        2608,
+        0
+      ],
+      "id": "862ceb8e-2de7-45b7-9d2a-9e93136ad08b",
+      "name": "Send Magnetic Visual Brief",
+      "webhookId": "75299a68-7942-4e97-b162-7069855c9efe",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "mGSZDtCrF1U1ggpN",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1raGkkTMFDEHjnup3lN3GcKN3cjNoE72HcSqT5Re0NOE",
+          "mode": "list",
+          "cachedResultName": "AI Marketing Dashboard",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1raGkkTMFDEHjnup3lN3GcKN3cjNoE72HcSqT5Re0NOE/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Content_Planner",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1raGkkTMFDEHjnup3lN3GcKN3cjNoE72HcSqT5Re0NOE/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "post_id": "={{ $('Prepare Final Caption').first().json.post_id }}",
+            "status": "Awaiting_Visual"
+          },
+          "matchingColumns": [
+            "post_id"
+          ],
+          "schema": [
+            {
+              "id": "post_id",
+              "displayName": "post_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "publish_at",
+              "displayName": "publish_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "topic",
+              "displayName": "topic",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "content_type",
+              "displayName": "content_type",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "objective",
+              "displayName": "objective",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "source_file_id",
+              "displayName": "source_file_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "guide_file_id",
+              "displayName": "guide_file_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "brand_file_id",
+              "displayName": "brand_file_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "cta",
+              "displayName": "cta",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "destination_url",
+              "displayName": "destination_url",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "campaign_id",
+              "displayName": "campaign_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "approval_status",
+              "displayName": "approval_status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "caption_fr",
+              "displayName": "caption_fr",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "visual_prompt",
+              "displayName": "visual_prompt",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "asset_file_id",
+              "displayName": "asset_file_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "final_caption",
+              "displayName": "final_caption",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        2832,
+        0
+      ],
+      "id": "70ab09bc-7a2b-46d2-b747-4f5924798b3f",
+      "name": "Await Magnetic Visual",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "WHGLBMUE039s69Of",
+          "name": "Google Sheets account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Get Content Planner",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Content Planner": {
+      "main": [
+        [
+          {
+            "node": "Select Next Post",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Select Next Post": {
+      "main": [
+        [
+          {
+            "node": "Mark as Processing",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Mark as Processing": {
+      "main": [
+        [
+          {
+            "node": "Get Source Material",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Source Material": {
+      "main": [
+        [
+          {
+            "node": "Get Editorial Guide",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Editorial Guide": {
+      "main": [
+        [
+          {
+            "node": "Get Brand Book",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Brand Book": {
+      "main": [
+        [
+          {
+            "node": "Assemble Content Brief",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Assemble Content Brief": {
+      "main": [
+        [
+          {
+            "node": "Generate French Content",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate French Content": {
+      "main": [
+        [
+          {
+            "node": "Prepare Final Caption",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Generate French Content",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Anthropic Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Generate French Content",
+            "type": "ai_languageModel",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Structured Output Parser": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "Generate French Content",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Final Caption": {
+      "main": [
+        [
+          {
+            "node": "Save Generated Content",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save Generated Content": {
+      "main": [
+        [
+          {
+            "node": "Send Magnetic Visual Brief",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send Magnetic Visual Brief": {
+      "main": [
+        [
+          {
+            "node": "Await Magnetic Visual",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "2535fa1d-617d-44a5-88f0-7849ed74ccc0",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "90a2c1c799ab1f87280cfaab4e81a4c735f1bbb3ac2fb52c0cdce0e072b42bdf"
+  },
+  "nodeGroups": [],
+  "id": "pRjrbWprTHlJBwlK",
+  "tags": []
+}
